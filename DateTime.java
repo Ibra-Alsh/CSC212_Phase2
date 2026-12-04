@@ -1,16 +1,12 @@
 public class DateTime implements IDateTime {
 
-    private final int year;
-    private final int month;
-    private final int day;
-    private final int hour;
-    private final int minute;
+    private int year;
+    private int month;
+    private int day;
+    private int hour;
+    private int minute;
 
     public DateTime(int year, int month, int day, int hour, int minute) {
-        if (month < 1 || month > 12 || day < 1 || day > 31 || hour < 0 || hour > 23 || minute < 0 || minute > 59) {
-            throw new IllegalArgumentException("time is out of value out of range.");
-        }
-
         this.year = year;
         this.month = month;
         this.day = day;
@@ -18,33 +14,35 @@ public class DateTime implements IDateTime {
         this.minute = minute;
     }
 
-    @Override 
+
+    //returns year
     public int getYear() {
-        return year; 
+        return year;
     }
 
-    @Override 
+
+    //return month in [1..12].
     public int getMonth() {
-        return month; 
+        return month;
     }
 
-    @Override 
-    public int getDay() { 
-        return day; 
+    //return day in [1..31].
+    public  int getDay(){
+        return day;
     }
 
-    @Override 
-    public int getHour() { 
-        return hour; 
+    //return hour in [0..23].
+    public int getHour() {
+        return hour;
     }
 
-    @Override 
-    public int getMinute() { 
-        return minute; 
+    //return minute in [0..59].
+    public int getMinute(){
+        return minute;
     }
 
-    @Override
-    public String format() {
+    //Formats this date/time for display (e.g., "MM/DD/YYYY HH:MM").
+    public String format(){
         return String.format("%02d/%02d/%04d %02d:%02d", month, day, year, hour, minute);
     }
 
@@ -53,6 +51,13 @@ public class DateTime implements IDateTime {
         return format();
     }
 
+    /**
+     * Compares this date/time with another chronologically: by year, then
+     * month, then day, then hour, then minute. Returns a negative integer,
+     * zero, or a positive integer as this date/time is earlier than, equal
+     * to, or later than the other date/time. TimeSlot uses this ordering to
+     * decide whether two slots overlap.
+     */
     @Override
     public int compareTo(IDateTime other){
         if (this.year < other.getYear()) {

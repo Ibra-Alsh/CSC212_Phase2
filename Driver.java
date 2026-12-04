@@ -1,37 +1,33 @@
+// A driver. Drivers are compared by ID.
+// Plate and vehicle type have no setters: they are keys of the drivers-by-plate and
+// drivers-by-vehicle-type indexes and must not change.
 public class Driver extends Person implements IDriver {
-    
-    private String vehiclePlate;
-    private VehicleType vehicleType;
 
+    private final String vehiclePlate;
+    private final VehicleType vehicleType;
+
+    // Throws IllegalArgumentException if the plate is not 3 uppercase letters followed by
+    // 4 digits, if the vehicle type is missing, or if the phone number is invalid.
     public Driver(int id, String name, String phoneNumber, String vehiclePlate, VehicleType vehicleType) {
         super(id, name, phoneNumber);
-        setVehiclePlate(vehiclePlate);
-        setVehicleType(vehicleType);
-    }
-
-
-    public void setVehiclePlate(String vehiclePlate) {
         if (vehiclePlate == null || !vehiclePlate.matches("[A-Z]{3}[0-9]{4}")) {
-            throw new IllegalArgumentException("Vehicle plate must contain 3 uppercase letters followed by 4 digits.");
+            throw new IllegalArgumentException("Vehicle plate must be 3 uppercase letters followed by 4 digits.");
+        }
+        if (vehicleType == null) {
+            throw new IllegalArgumentException("Vehicle type is missing.");
         }
         this.vehiclePlate = vehiclePlate;
-    }
-
-    public void setVehicleType(VehicleType vehicleType) {
-        if (vehicleType == null) {
-            throw new IllegalArgumentException("Vehicle type cannot be null.");
-        }
         this.vehicleType = vehicleType;
     }
 
     @Override
-    public String getVehiclePlate() { 
-        return vehiclePlate; 
+    public String getVehiclePlate() {
+        return vehiclePlate;
     }
 
     @Override
-    public VehicleType getVehicleType() { 
-        return vehicleType; 
+    public VehicleType getVehicleType() {
+        return vehicleType;
     }
 
     @Override
@@ -47,6 +43,6 @@ public class Driver extends Person implements IDriver {
 
     @Override
     public String toString() {
-        return "Driver: " + getId() + ", name: " + getName() + ", phoneNumber: " + getPhoneNumber() + ", vehiclePlate: " + vehiclePlate + ", vehicleType: " + vehicleType;
+        return "Driver " + super.toString() + ", plate: " + vehiclePlate + ", vehicle: " + vehicleType;
     }
 }
