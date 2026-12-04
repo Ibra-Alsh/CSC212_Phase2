@@ -1,13 +1,14 @@
+// A BST node (Lecture 25-27): a key, its data, and links to the left and right children.
+// The key can be any Comparable type.
 public class BSTNode<K extends Comparable<K>, T> {
-    K key;
-    T data;
-    BSTNode<K, T> left;
-    BSTNode<K, T> right;
+    public K key;
+    public T data;
+    public BSTNode<K, T> left, right;
 
-    public BSTNode(K key, T data) {
-        this.key = key;
-        this.data = data;
-        left = null;
-        right = null;
+    /** Creates a new instance of BSTNode */
+    public BSTNode(K k, T val) {
+        key = k;
+        data = val;
+        left = right = null;
     }
 }
